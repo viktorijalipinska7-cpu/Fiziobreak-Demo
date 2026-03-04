@@ -26,17 +26,17 @@
         </div>
       </div>
 
-      <nav class="menu">
-        <a class="menu-item active" data-page="home"><i class="fas fa-home"></i>Sākums</a>
-        <a class="menu-item" data-page="modules"><i class="fas fa-dumbbell"></i>Vingrinājumu moduļi</a>
-        <a class="menu-item" data-page="avatar"><i class="fas fa-tshirt"></i>Apģerbs personāžām</a>
-        <a class="menu-item" data-page="change-character"><i class="fas fa-exchange-alt"></i>Samainīt personāžu</a>
-        <a class="menu-item" data-page="ergonomics"><i class="fas fa-chair"></i>Ergonomika klasē</a>
-        <a class="menu-item" data-page="recommendations"><i class="fas fa-lightbulb"></i>Rekomendācijas</a>
-        <a class="menu-item" data-page="score-table"><i class="fas fa-trophy"></i>Balles tabula</a>
-        <a class="menu-item" data-page="classes"><i class="fas fa-users"></i>Manas klases</a>
-        <a class="menu-item" data-page="profile"><i class="fas fa-user"></i>Mans profils</a>
-        <a class="menu-item" data-page="about"><i class="fas fa-info-circle"></i>Par aplikāciju</a>
+      <nav class="menu" id="sidebarMenu">
+        <a href="#" class="menu-item active" data-page="home"><i class="fas fa-home"></i>Sākums</a>
+        <a href="#" class="menu-item" data-page="modules"><i class="fas fa-dumbbell"></i>Vingrinājumu moduļi</a>
+        <a href="#" class="menu-item" data-page="avatar"><i class="fas fa-tshirt"></i>Apģerbs personāžām</a>
+        <a href="#" class="menu-item" data-page="change-character"><i class="fas fa-exchange-alt"></i>Samainīt personāžu</a>
+        <a href="#" class="menu-item" data-page="ergonomics"><i class="fas fa-chair"></i>Ergonomika klasē</a>
+        <a href="#" class="menu-item" data-page="recommendations"><i class="fas fa-lightbulb"></i>Rekomendācijas</a>
+        <a href="#" class="menu-item" data-page="score-table"><i class="fas fa-trophy"></i>Balles tabula</a>
+        <a href="#" class="menu-item" data-page="classes"><i class="fas fa-users"></i>Manas klases</a>
+        <a href="#" class="menu-item" data-page="profile"><i class="fas fa-user"></i>Mans profils</a>
+        <a href="#" class="menu-item" data-page="about"><i class="fas fa-info-circle"></i>Par aplikāciju</a>
       </nav>
     </aside>
 
@@ -54,7 +54,7 @@
         </p>
 
         <div class="stats-cards">
-          <div class="card" data-page="modules">
+          <div class="card" data-open-module="1">
             <div class="card-title">1. Modulis: Fiziskā sagatavotība</div>
             <div class="card-value" id="module1ProgressText">0/15 izpildīts</div>
             <div class="progress-bar">
@@ -62,19 +62,19 @@
             </div>
           </div>
 
-          <div class="card" data-page="modules">
+          <div class="card" data-open-module="2">
             <div class="card-title">2. Modulis: Spēka attīstība</div>
-            <div class="card-value">10% pabeigts</div>
+            <div class="card-value" id="module2ProgressText">0/15 izpildīts</div>
             <div class="progress-bar">
-              <div class="progress-fill" style="width:10%; background:#2ecc71;"></div>
+              <div class="progress-fill" id="module2ProgressFill"></div>
             </div>
           </div>
 
-          <div class="card" data-page="modules">
+          <div class="card" data-open-module="3">
             <div class="card-title">3. Modulis: Koordinācija</div>
-            <div class="card-value">0% pabeigts</div>
+            <div class="card-value" id="module3ProgressText">0/15 izpildīts</div>
             <div class="progress-bar">
-              <div class="progress-fill" style="width:0%; background:#e74c3c;"></div>
+              <div class="progress-fill" id="module3ProgressFill"></div>
             </div>
           </div>
 
@@ -93,12 +93,11 @@
 
         <div class="modules">
           <!-- Module 1 -->
-          <div class="module-card" data-module="1">
+          <div class="module-card" data-open-module="1">
             <div class="module-header">
               <h3 class="module-title">1. Modulis: Fiziskā sagatavotība</h3>
               <span class="module-status status-in-progress" id="module1Badge">0/15</span>
             </div>
-
             <ul class="module-list">
               <li class="module-item">
                 <div class="module-item-info">
@@ -107,7 +106,6 @@
                 </div>
                 <span class="module-item-duration">~10 min</span>
               </li>
-
               <li class="module-item">
                 <div class="module-item-info">
                   <div class="module-checkbox" id="m1l2Check"><i class="fas fa-check"></i></div>
@@ -115,7 +113,6 @@
                 </div>
                 <span class="module-item-duration">~12 min</span>
               </li>
-
               <li class="module-item">
                 <div class="module-item-info">
                   <div class="module-checkbox" id="m1l3Check"><i class="fas fa-check"></i></div>
@@ -127,100 +124,78 @@
           </div>
 
           <!-- Module 2 -->
-          <div class="module-card" data-module="2">
+          <div class="module-card" data-open-module="2">
             <div class="module-header">
               <h3 class="module-title">2. Modulis: Spēka attīstība</h3>
-              <span class="module-status status-in-progress">10% pabeigts</span>
+              <span class="module-status status-in-progress" id="module2Badge">0/15</span>
             </div>
             <ul class="module-list">
               <li class="module-item">
                 <div class="module-item-info">
-                  <div class="module-checkbox checked"><i class="fas fa-check"></i></div>
+                  <div class="module-checkbox" id="m2l1Check"><i class="fas fa-check"></i></div>
                   <span>1. Līmenis: Pamata spēks</span>
                 </div>
                 <span class="module-item-duration">~20 min</span>
               </li>
               <li class="module-item">
                 <div class="module-item-info">
-                  <div class="module-checkbox"><i class="fas fa-check"></i></div>
-                  <span>2. Līmenis: Augšķermeņa spēks</span>
+                  <div class="module-checkbox" id="m2l2Check"><i class="fas fa-check"></i></div>
+                  <span>2. Līmenis: Augšdaļa + kodols</span>
                 </div>
                 <span class="module-item-duration">~25 min</span>
               </li>
               <li class="module-item">
                 <div class="module-item-info">
-                  <div class="module-checkbox"><i class="fas fa-check"></i></div>
-                  <span>3. Līmenis: Apakšķermeņa spēks</span>
+                  <div class="module-checkbox" id="m2l3Check"><i class="fas fa-check"></i></div>
+                  <span>3. Līmenis: Apakšdaļa</span>
                 </div>
                 <span class="module-item-duration">~30 min</span>
-              </li>
-              <li class="module-item">
-                <div class="module-item-info">
-                  <div class="module-checkbox"><i class="fas fa-check"></i></div>
-                  <span>4. Līmenis: Kodola spēks</span>
-                </div>
-                <span class="module-item-duration">~35 min</span>
               </li>
             </ul>
           </div>
 
           <!-- Module 3 -->
-          <div class="module-card" data-module="3">
+          <div class="module-card" data-open-module="3">
             <div class="module-header">
               <h3 class="module-title">3. Modulis: Koordinācija</h3>
-              <span class="module-status status-not-started">Nav sākts</span>
+              <span class="module-status status-in-progress" id="module3Badge">0/15</span>
             </div>
             <ul class="module-list">
               <li class="module-item">
-                <div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div>
-                  <span>1. Līmenis: Pamata līdzsvars</span></div>
+                <div class="module-item-info">
+                  <div class="module-checkbox" id="m3l1Check"><i class="fas fa-check"></i></div>
+                  <span>1. Līmenis: Pamata līdzsvars</span>
+                </div>
                 <span class="module-item-duration">~15 min</span>
               </li>
               <li class="module-item">
-                <div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div>
-                  <span>2. Līmenis: Dinamiskais līdzsvars</span></div>
+                <div class="module-item-info">
+                  <div class="module-checkbox" id="m3l2Check"><i class="fas fa-check"></i></div>
+                  <span>2. Līmenis: Dinamiskais līdzsvars</span>
+                </div>
                 <span class="module-item-duration">~20 min</span>
               </li>
               <li class="module-item">
-                <div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div>
-                  <span>3. Līmenis: Kustību kontrole</span></div>
+                <div class="module-item-info">
+                  <div class="module-checkbox" id="m3l3Check"><i class="fas fa-check"></i></div>
+                  <span>3. Līmenis: Kustību kontrole</span>
+                </div>
                 <span class="module-item-duration">~25 min</span>
-              </li>
-              <li class="module-item">
-                <div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div>
-                  <span>4. Līmenis: Sarežģītas kombinācijas</span></div>
-                <span class="module-item-duration">~30 min</span>
               </li>
             </ul>
           </div>
 
-          <!-- Module 4 -->
-          <div class="module-card" data-module="4">
+          <!-- Module 4 (demo placeholder) -->
+          <div class="module-card" data-page="modules">
             <div class="module-header">
               <h3 class="module-title">4. Modulis: Kompleksās prasmes</h3>
               <span class="module-status status-not-started">Nav sākts</span>
             </div>
             <ul class="module-list">
-              <li class="module-item">
-                <div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div>
-                  <span>1. Līmenis: Kombinētie pamati</span></div>
-                <span class="module-item-duration">~25 min</span>
-              </li>
-              <li class="module-item">
-                <div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div>
-                  <span>2. Līmenis: Intensīvie kompleksi</span></div>
-                <span class="module-item-duration">~30 min</span>
-              </li>
-              <li class="module-item">
-                <div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div>
-                  <span>3. Līmenis: Stresa situācijas</span></div>
-                <span class="module-item-duration">~35 min</span>
-              </li>
-              <li class="module-item">
-                <div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div>
-                  <span>4. Līmenis: Konkursa simulācija</span></div>
-                <span class="module-item-duration">~40 min</span>
-              </li>
+              <li class="module-item"><div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div><span>1. Līmenis: Kombinētie pamati</span></div><span class="module-item-duration">~25 min</span></li>
+              <li class="module-item"><div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div><span>2. Līmenis: Intensīvie kompleksi</span></div><span class="module-item-duration">~30 min</span></li>
+              <li class="module-item"><div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div><span>3. Līmenis: Stresa situācijas</span></div><span class="module-item-duration">~35 min</span></li>
+              <li class="module-item"><div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div><span>4. Līmenis: Konkursa simulācija</span></div><span class="module-item-duration">~40 min</span></li>
             </ul>
           </div>
         </div>
@@ -230,15 +205,13 @@
       <section id="modules" class="page">
         <div class="page-header">
           <h1 class="page-title"><i class="fas fa-dumbbell"></i> Vingrinājumu moduļi</h1>
-          <button class="btn btn-secondary" onclick="showPage('home')">
-            <i class="fas fa-arrow-left"></i> Atpakaļ
-          </button>
+          <button class="btn btn-secondary" data-goto="home"><i class="fas fa-arrow-left"></i> Atpakaļ</button>
         </div>
 
         <p class="page-subtitle">Izvēlieties moduli, lai sāktu vingrinājumus</p>
 
         <div class="modules">
-          <div class="module-card" onclick="openModule(1)">
+          <div class="module-card" data-open-module="1">
             <div class="module-header">
               <h3 class="module-title">1. Modulis: Fiziskā sagatavotība</h3>
               <span class="module-status status-in-progress" id="module1StatusModules">0/15</span>
@@ -246,34 +219,28 @@
             <p style="color:#bdc3c7; margin-bottom:20px;">
               Fizioterapeitiskie vingrinājumi: viegla slodze → aktīvāka slodze → nomierinoša atjaunošanās
             </p>
-            <div class="progress-bar">
-              <div class="progress-fill" id="module1ProgressFill2"></div>
-            </div>
+            <div class="progress-bar"><div class="progress-fill" id="module1ProgressFill2"></div></div>
           </div>
 
-          <div class="module-card" onclick="openModule(2)">
+          <div class="module-card" data-open-module="2">
             <div class="module-header">
               <h3 class="module-title">2. Modulis: Spēka attīstība</h3>
-              <span class="module-status status-in-progress">10% pabeigts</span>
+              <span class="module-status status-in-progress" id="module2StatusModules">0/15</span>
             </div>
-            <p style="color:#bdc3c7; margin-bottom:20px;">Spēka un izturības vingrinājumi muskuļu attīstībai</p>
-            <div class="progress-bar">
-              <div class="progress-fill" style="width:10%; background:#2ecc71;"></div>
-            </div>
+            <p style="color:#bdc3c7; margin-bottom:20px;">Spēka vingrinājumi muskuļu attīstībai</p>
+            <div class="progress-bar"><div class="progress-fill" id="module2ProgressFill2"></div></div>
           </div>
 
-          <div class="module-card" onclick="openModule(3)">
+          <div class="module-card" data-open-module="3">
             <div class="module-header">
               <h3 class="module-title">3. Modulis: Koordinācija</h3>
-              <span class="module-status status-not-started">Nav sākts</span>
+              <span class="module-status status-in-progress" id="module3StatusModules">0/15</span>
             </div>
             <p style="color:#bdc3c7; margin-bottom:20px;">Līdzsvars un kustību kontrole sarežģītās situācijās</p>
-            <div class="progress-bar">
-              <div class="progress-fill" style="width:0%; background:#e74c3c;"></div>
-            </div>
+            <div class="progress-bar"><div class="progress-fill" id="module3ProgressFill2"></div></div>
           </div>
 
-          <div class="module-card" onclick="openModule(4)">
+          <div class="module-card" data-page="modules">
             <div class="module-header">
               <h3 class="module-title">4. Modulis: Kompleksās prasmes</h3>
               <span class="module-status status-not-started">Nav sākts</span>
@@ -290,9 +257,7 @@
       <section id="module-detail" class="page">
         <div class="page-header">
           <h1 class="page-title" id="module-detail-title"><i class="fas fa-dumbbell"></i> Modulis</h1>
-          <button class="btn btn-secondary" onclick="showPage('modules')">
-            <i class="fas fa-arrow-left"></i> Atpakaļ
-          </button>
+          <button class="btn btn-secondary" data-goto="modules"><i class="fas fa-arrow-left"></i> Atpakaļ</button>
         </div>
         <p class="page-subtitle" id="module-detail-description"></p>
         <div class="levels-grid" id="levelsGrid"></div>
@@ -302,29 +267,23 @@
       <section id="level-detail" class="page">
         <div class="page-header">
           <h1 class="page-title" id="level-detail-title"><i class="fas fa-dumbbell"></i> Līmenis</h1>
-          <button class="btn btn-secondary" onclick="showPage('module-detail')">
-            <i class="fas fa-arrow-left"></i> Atpakaļ
-          </button>
+          <button class="btn btn-secondary" data-goto="module-detail"><i class="fas fa-arrow-left"></i> Atpakaļ</button>
         </div>
 
         <div class="exercise-container">
           <div class="exercise-header">
             <h2 class="exercise-title" id="exercise-title">1. Vingrinājums</h2>
-            <p class="exercise-subtitle" id="exercise-subtitle">Modulis 1 • Laiks</p>
+            <p class="exercise-subtitle" id="exercise-subtitle">Modulis • Laiks</p>
           </div>
 
           <div class="exercise-content">
-            <!-- MEDIA (always visible immediately) -->
             <div class="exercise-media">
               <div class="media-header">
                 <i class="fas fa-photo-video"></i>
                 <span id="media-label">Video</span>
               </div>
 
-              <img id="exercise-media-thumb"
-                   alt="Video thumbnail"
-                   loading="eager"
-                   decoding="async"/>
+              <img id="exercise-media-thumb" alt="Video thumbnail" loading="eager" decoding="async"/>
 
               <iframe id="exercise-media-yt"
                       title="Exercise video"
@@ -335,7 +294,7 @@
 
               <div id="media-fallback" class="media-fallback" role="status" aria-live="polite">
                 <i class="fas fa-triangle-exclamation"></i>
-                <span>Media nav pieejams. Pārbaudiet internetu vai saiti.</span>
+                <span>Video nav pieejams. Pārbaudiet internetu vai saiti.</span>
               </div>
             </div>
 
@@ -361,15 +320,15 @@
             </div>
 
             <div class="exercise-controls">
-              <button class="btn btn-secondary" onclick="prevExercise()" id="prev-exercise-btn" disabled>
+              <button class="btn btn-secondary" id="prev-exercise-btn" disabled>
                 <i class="fas fa-chevron-left"></i> Iepriekšējais
               </button>
 
-              <button class="btn btn-primary" onclick="startExercise()" id="start-exercise-btn">
+              <button class="btn btn-primary" id="start-exercise-btn">
                 <i class="fas fa-play"></i> Sākt vingrinājumu
               </button>
 
-              <button class="btn btn-secondary" onclick="nextExercise()" id="next-exercise-btn">
+              <button class="btn btn-secondary" id="next-exercise-btn">
                 Nākamais <i class="fas fa-chevron-right"></i>
               </button>
             </div>
@@ -409,35 +368,35 @@
               <div class="clothing-category">
                 <h4 class="category-title">Apģērbs</h4>
                 <div class="clothing-items">
-                  <div class="clothing-item selected" onclick="selectClothing('shirt1', event)"><i class="fas fa-tshirt"></i></div>
-                  <div class="clothing-item" onclick="selectClothing('shirt2', event)"><i class="fas fa-tshirt"></i></div>
-                  <div class="clothing-item" onclick="selectClothing('shirt3', event)"><i class="fas fa-tshirt"></i></div>
-                  <div class="clothing-item" onclick="selectClothing('jacket', event)"><i class="fas fa-vest"></i></div>
+                  <div class="clothing-item selected" data-clothing="shirt1"><i class="fas fa-tshirt"></i></div>
+                  <div class="clothing-item" data-clothing="shirt2"><i class="fas fa-tshirt"></i></div>
+                  <div class="clothing-item" data-clothing="shirt3"><i class="fas fa-tshirt"></i></div>
+                  <div class="clothing-item" data-clothing="jacket"><i class="fas fa-vest"></i></div>
                 </div>
               </div>
 
               <div class="clothing-category">
                 <h4 class="category-title">Apavi</h4>
                 <div class="clothing-items">
-                  <div class="clothing-item selected" onclick="selectClothing('shoes1', event)"><i class="fas fa-shoe-prints"></i></div>
-                  <div class="clothing-item" onclick="selectClothing('shoes2', event)"><i class="fas fa-shoe-prints"></i></div>
-                  <div class="clothing-item" onclick="selectClothing('shoes3', event)"><i class="fas fa-shoe-prints"></i></div>
+                  <div class="clothing-item selected" data-clothing="shoes1"><i class="fas fa-shoe-prints"></i></div>
+                  <div class="clothing-item" data-clothing="shoes2"><i class="fas fa-shoe-prints"></i></div>
+                  <div class="clothing-item" data-clothing="shoes3"><i class="fas fa-shoe-prints"></i></div>
                 </div>
               </div>
 
               <div class="clothing-category">
                 <h4 class="category-title">Piederumi</h4>
                 <div class="clothing-items">
-                  <div class="clothing-item" onclick="selectClothing('glasses', event)"><i class="fas fa-glasses"></i></div>
-                  <div class="clothing-item selected" onclick="selectClothing('hat', event)"><i class="fas fa-hat-cowboy"></i></div>
-                  <div class="clothing-item" onclick="selectClothing('watch', event)"><i class="fas fa-clock"></i></div>
+                  <div class="clothing-item" data-clothing="glasses"><i class="fas fa-glasses"></i></div>
+                  <div class="clothing-item selected" data-clothing="hat"><i class="fas fa-hat-cowboy"></i></div>
+                  <div class="clothing-item" data-clothing="watch"><i class="fas fa-clock"></i></div>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="exercise-controls" style="margin-top: 30px;">
-            <button class="btn btn-primary" onclick="saveAvatarOutfit()"><i class="fas fa-save"></i> Saglabāt apģerbu</button>
+            <button class="btn btn-primary" id="saveOutfitBtn"><i class="fas fa-save"></i> Saglabāt apģerbu</button>
           </div>
         </div>
       </section>
@@ -455,7 +414,7 @@
           <div class="character-selection" id="characterSelection"></div>
 
           <div class="exercise-controls" style="margin-top: 30px;">
-            <button class="btn btn-primary" onclick="saveSelectedCharacter()"><i class="fas fa-save"></i> Saglabāt izvēli</button>
+            <button class="btn btn-primary" id="saveCharacterBtn"><i class="fas fa-save"></i> Saglabāt izvēli</button>
           </div>
         </div>
       </section>
@@ -472,7 +431,7 @@
         </div>
 
         <div class="articles-container">
-          <div class="article-card" onclick="showArticle('computer-posture')">
+          <div class="article-card" data-article="computer-posture">
             <div class="article-img">
               <img alt="Sēdēšana pie datora" loading="eager" decoding="async"
                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Ergonomic%20workstation.png"/>
@@ -483,7 +442,7 @@
             </div>
           </div>
 
-          <div class="article-card" onclick="showArticle('desk-posture')">
+          <div class="article-card" data-article="desk-posture">
             <div class="article-img">
               <img alt="Sēdēšana pie partas" loading="eager" decoding="async"
                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Sitting%20posture%20at%20school%20desk.svg"/>
@@ -494,7 +453,7 @@
             </div>
           </div>
 
-          <div class="article-card" onclick="showArticle('backpack')">
+          <div class="article-card" data-article="backpack">
             <div class="article-img">
               <img alt="Mugursoma" loading="eager" decoding="async"
                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Backpack%20wearing%20correctly.svg"/>
@@ -505,7 +464,7 @@
             </div>
           </div>
 
-          <div class="article-card" onclick="showArticle('eye-care')">
+          <div class="article-card" data-article="eye-care">
             <div class="article-img">
               <img alt="Acu atpūta" loading="eager" decoding="async"
                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Eye%20exercises.svg"/>
@@ -549,18 +508,9 @@
               <span class="module-status status-in-progress">Aktīvs</span>
             </div>
             <ul class="module-list">
-              <li class="module-item">
-                <div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div>
-                  <span>Pirmdiena: Viegla slodze (10 min)</span></div>
-              </li>
-              <li class="module-item">
-                <div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div>
-                  <span>Trešdiena: Stiprāka slodze (12 min)</span></div>
-              </li>
-              <li class="module-item">
-                <div class="module-item-info"><div class="module-checkbox checked"><i class="fas fa-check"></i></div>
-                  <span>Piektdiena: Nomierinošie vingrinājumi (8 min)</span></div>
-              </li>
+              <li class="module-item"><div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div><span>Pirmdiena: Viegla slodze (10 min)</span></div></li>
+              <li class="module-item"><div class="module-item-info"><div class="module-checkbox"><i class="fas fa-check"></i></div><span>Trešdiena: Spēka vingrinājumi (20 min)</span></div></li>
+              <li class="module-item"><div class="module-item-info"><div class="module-checkbox checked"><i class="fas fa-check"></i></div><span>Piektdiena: Koordinācija (15 min)</span></div></li>
             </ul>
           </div>
         </div>
@@ -590,6 +540,14 @@
               <div class="article-title">Garīgās veselības uzlabošana</div>
               <div class="article-description">
                 Fiziskās aktivitātes palīdz mazināt stresu un uzlabot garastāvokli.
+              </div>
+            </div>
+
+            <div class="article-card">
+              <div class="article-icon" style="color:#f39c12;"><i class="fas fa-bed"></i></div>
+              <div class="article-title">Miegs un atjaunošanās</div>
+              <div class="article-description">
+                Kvalitatīvs miegs palīdz muskuļiem atjaunoties un uzlabo koncentrēšanos mācībās.
               </div>
             </div>
           </div>
@@ -626,7 +584,7 @@
         </div>
 
         <div class="classes-grid">
-          <div class="class-card" onclick="showClassScores('9a')">
+          <div class="class-card" data-class="9a">
             <div class="class-name">9.a klase</div>
             <div class="class-info">Skolēnu skaits: 24</div>
             <div class="class-info">Vidējais rezultāts: 78.5%</div>
@@ -634,7 +592,7 @@
             <div class="progress-bar"><div class="progress-fill" style="width:78.5%; background:#3498db;"></div></div>
           </div>
 
-          <div class="class-card" onclick="showClassScores('9b')">
+          <div class="class-card" data-class="9b">
             <div class="class-name">9.b klase</div>
             <div class="class-info">Skolēnu skaits: 26</div>
             <div class="class-info">Vidējais rezultāts: 82.3%</div>
@@ -642,7 +600,7 @@
             <div class="progress-bar"><div class="progress-fill" style="width:82.3%; background:#2ecc71;"></div></div>
           </div>
 
-          <div class="class-card" onclick="showClassScores('7a')">
+          <div class="class-card" data-class="7a">
             <div class="class-name">7.a klase</div>
             <div class="class-info">Skolēnu skaits: 22</div>
             <div class="class-info">Vidējais rezultāts: 75.8%</div>
@@ -650,7 +608,7 @@
             <div class="progress-bar"><div class="progress-fill" style="width:75.8%; background:#f39c12;"></div></div>
           </div>
 
-          <div class="class-card" onclick="showClassScores('12a')">
+          <div class="class-card" data-class="12a">
             <div class="class-name">12.a klase</div>
             <div class="class-info">Skolēnu skaits: 28</div>
             <div class="class-info">Vidējais rezultāts: 85.1%</div>
@@ -697,8 +655,8 @@
           </div>
 
           <div class="exercise-controls">
-            <button class="btn btn-secondary" onclick="cancelProfileChanges()">Atcelt</button>
-            <button class="btn btn-primary" onclick="saveProfile()">Saglabāt izmaiņas</button>
+            <button class="btn btn-secondary" id="cancelProfileBtn">Atcelt</button>
+            <button class="btn btn-primary" id="saveProfileBtn">Saglabāt izmaiņas</button>
           </div>
         </div>
 
